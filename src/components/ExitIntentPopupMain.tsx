@@ -1,20 +1,11 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { AlertTriangle, X, TrendingDown } from "lucide-react";
 
 export const ExitIntentPopupMain = () => {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
-
-  // Carrega o script da Cakto (define os elementos <cakto-upsell-*>) uma única vez
-  useEffect(() => {
-    const src =
-      "https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js";
-    if (document.querySelector(`script[src="${src}"]`)) return;
-    const script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src = src;
-    document.head.appendChild(script);
-  }, []);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (shown) return;
@@ -59,6 +50,15 @@ export const ExitIntentPopupMain = () => {
     };
   }, [open]);
 
+  const handleAccept = () => {
+    setOpen(false);
+    navigate("/downsell");
+  };
+
+  const handleReject = () => {
+    window.location.href = "https://reconquistapp-oi.vercel.app/";
+  };
+
   if (!open) return null;
 
   return (
@@ -98,23 +98,19 @@ export const ExitIntentPopupMain = () => {
           oferta desaparece si cierras esta página.
         </p>
 
-        {/* ✅ BOTÕES DE UPSELL CAKTO — aceitar compra por $ 17, recusar vai para o downsell */}
-        <cakto-upsell-buttons>
-          <cakto-upsell-accept
-            bg-color="#0f7865"
-            text-color="#ffffff"
-            upsell-accept-url="members_area"
-            offer-id="tcnzhgq"
-            app-base-url="https://app.cakto.com.br"
-            offer-type="upsell"
-            upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell"
-          >
-            Sí, quiero aprovechar la oferta
-          </cakto-upsell-accept>
-          <cakto-upsell-reject upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell">
-            No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
-          </cakto-upsell-reject>
-        </cakto-upsell-buttons>
+        {/* ✅ BOTÕES — aceitar vai para o downsell, recusar vai para o aplicativo */}
+        <button
+          onClick={handleAccept}
+          className="block w-full gradient-gold text-primary-foreground font-black text-lg md:text-xl px-8 py-4 rounded-xl shadow-gold hover:scale-[1.02] transition-transform bounce-cta"
+        >
+          Sí, quiero aprovechar la oferta
+        </button>
+        <button
+          onClick={handleReject}
+          className="mt-4 text-muted-foreground text-sm underline hover:text-destructive transition-colors"
+        >
+          No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+        </button>
       </div>
     </div>
   );
