@@ -109,10 +109,10 @@ export const ExitIntentPopupMain = () => {
             offer-type="upsell"
             upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell"
           >
-            ¡SÍ! QUIERO EL PROTOCOLO POR SOLO $ 17
+            Sí, quiero aprovechar la oferta
           </cakto-upsell-accept>
           <cakto-upsell-reject upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell">
-            No, prefiero perderla para siempre
+            No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
           </cakto-upsell-reject>
         </cakto-upsell-buttons>
       </div>
