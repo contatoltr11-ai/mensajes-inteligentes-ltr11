@@ -92,7 +92,7 @@ const Downsell = () => {
           <span className="text-gold font-bold">+1.500 hombres</span> a reconquistar a su ex.
         </p>
 
-        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (recusar mantém o destino atual: 72h-msg) */}
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (recusar vai para o aplicativo (produto principal)) */}
         <div className="mt-8 flex flex-col items-center gap-6">
           <cakto-upsell-buttons>
             <cakto-upsell-accept
@@ -102,14 +102,22 @@ const Downsell = () => {
               offer-id="tcnzhgq"
               app-base-url="https://app.cakto.com.br"
               offer-type="upsell"
-              upsell-reject-url="https://72h-msg.vercel.app/"
+              upsell-reject-url="https://reconquistapp-oi.vercel.app/"
             >
               Sí, quiero aprovechar la oferta
             </cakto-upsell-accept>
-            <cakto-upsell-reject upsell-reject-url="https://72h-msg.vercel.app/">
+            <cakto-upsell-reject upsell-reject-url="https://reconquistapp-oi.vercel.app/">
               No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
             </cakto-upsell-reject>
           </cakto-upsell-buttons>
+          <div className="mt-4">
+            <a
+              href="https://reconquistapp-oi.vercel.app/"
+              className="text-muted-foreground text-sm underline hover:text-gold transition-colors"
+            >
+              No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+            </a>
+          </div>
         </div>
       </section>
 
@@ -164,7 +172,7 @@ const Downsell = () => {
           Si sales ahora, esta página no volverá a aparecer. El precio regresa a $ 97.
         </p>
 
-        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (recusar mantém o destino atual: 72h-msg) */}
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (recusar vai para o aplicativo (produto principal)) */}
         <cakto-upsell-buttons>
           <cakto-upsell-accept
             bg-color="#0f7865"
@@ -173,17 +181,25 @@ const Downsell = () => {
             offer-id="tcnzhgq"
             app-base-url="https://app.cakto.com.br"
             offer-type="upsell"
-            upsell-reject-url="https://72h-msg.vercel.app/"
+            upsell-reject-url="https://reconquistapp-oi.vercel.app/"
           >
             Sí, quiero aprovechar la oferta
           </cakto-upsell-accept>
-          <cakto-upsell-reject upsell-reject-url="https://72h-msg.vercel.app/">
+          <cakto-upsell-reject upsell-reject-url="https://reconquistapp-oi.vercel.app/">
             No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
           </cakto-upsell-reject>
         </cakto-upsell-buttons>
         <p className="text-muted-foreground text-sm mt-4">
           Compra 100% segura · Acceso inmediato · 30 días de garantía
         </p>
+        <div className="mt-6">
+          <a
+            href="https://reconquistapp-oi.vercel.app/"
+            className="text-muted-foreground text-sm underline hover:text-gold transition-colors"
+          >
+            No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+          </a>
+        </div>
 
         <p className="text-muted-foreground text-xs mt-12">
           © Protocolo de Mensajes Inteligentes · Todos los derechos reservados
