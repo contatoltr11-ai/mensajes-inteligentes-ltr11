@@ -1,11 +1,20 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, X, TrendingDown } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 export const ExitIntentPopupMain = () => {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
-  const navigate = useNavigate();
+
+  // Carrega o script da Cakto (define os elementos <cakto-upsell-*>) uma única vez
+  useEffect(() => {
+    const src =
+      "https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js";
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = src;
+    document.head.appendChild(script);
+  }, []);
 
   useEffect(() => {
     if (shown) return;
@@ -52,11 +61,6 @@ export const ExitIntentPopupMain = () => {
 
   if (!open) return null;
 
-  const handleAccept = () => {
-    setOpen(false);
-    navigate("/downsell");
-  };
-
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm fade-in-up"
@@ -94,19 +98,23 @@ export const ExitIntentPopupMain = () => {
           oferta desaparece si cierras esta página.
         </p>
 
-        <button
-          onClick={handleAccept}
-          className="w-full gradient-gold text-primary-foreground font-black text-base md:text-xl px-6 py-5 rounded-xl shadow-gold hover:scale-[1.02] transition-transform bounce-cta mb-4"
-        >
-          QUIERO MI DESCUENTO POR $ 17
-        </button>
-
-        <button
-          onClick={() => setOpen(false)}
-          className="text-muted-foreground text-xs underline hover:text-warning transition-colors"
-        >
-          No, prefiero perder esta oportunidad para siempre
-        </button>
+        {/* ✅ BOTÕES DE UPSELL CAKTO — aceitar compra por $ 17, recusar vai para o downsell */}
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#0f7865"
+            text-color="#ffffff"
+            upsell-accept-url="members_area"
+            offer-id="tcnzhgq"
+            app-base-url="https://app.cakto.com.br"
+            offer-type="upsell"
+            upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell"
+          >
+            ¡SÍ! QUIERO EL PROTOCOLO POR SOLO $ 17
+          </cakto-upsell-accept>
+          <cakto-upsell-reject upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell">
+            No, prefiero perderla para siempre
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
       </div>
     </div>
   );
