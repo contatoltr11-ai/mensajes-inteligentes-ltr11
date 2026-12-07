@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import { CountdownTimer } from "@/components/CountdownTimer";
 import { SectionTitle } from "@/components/SectionTitle";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
@@ -8,6 +7,17 @@ import { CheckCircle2, Sparkles, ShieldCheck, Gift, Clock } from "lucide-react";
 const Downsell = () => {
   const scrollToOferta = () =>
     document.getElementById("oferta-downsell")?.scrollIntoView({ behavior: "smooth" });
+
+  // Carrega o script da Cakto (define os elementos <cakto-upsell-*>) uma única vez
+  useEffect(() => {
+    const src =
+      "https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js";
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = src;
+    document.head.appendChild(script);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground pb-20">
@@ -82,22 +92,24 @@ const Downsell = () => {
           <span className="text-gold font-bold">+1.500 hombres</span> a reconquistar a su ex.
         </p>
 
-        {/* ✅ BOTÃO DE COMPRA — SUBSTITUI O SNIPPET DA HOTMART */}
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (recusar mantém o destino atual: 72h-msg) */}
         <div className="mt-8 flex flex-col items-center gap-6">
-          <a
-            href="https://go.centerpag.com/PPU38CQI44M?upsell=true"
-            className="block w-full gradient-gold text-primary-foreground font-black text-lg md:text-2xl px-8 py-6 rounded-2xl shadow-gold hover:scale-[1.02] transition-transform bounce-cta text-center"
-          >
-            ¡SÍ! QUIERO EL PROTOCOLO POR SOLO $ 17
-          </a>
-          <div className="mt-4">
-            <Link
-              to="https://72h-msg.vercel.app/"
-              className="text-muted-foreground text-sm underline hover:text-gold transition-colors"
+          <cakto-upsell-buttons>
+            <cakto-upsell-accept
+              bg-color="#0f7865"
+              text-color="#ffffff"
+              upsell-accept-url="members_area"
+              offer-id="tcnzhgq"
+              app-base-url="https://app.cakto.com.br"
+              offer-type="upsell"
+              upsell-reject-url="https://72h-msg.vercel.app/"
             >
-              No, prefiero rechazar esta oferta única para siempre
-            </Link>
-          </div>
+              Sí, quiero aprovechar la oferta
+            </cakto-upsell-accept>
+            <cakto-upsell-reject upsell-reject-url="https://72h-msg.vercel.app/">
+              No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+            </cakto-upsell-reject>
+          </cakto-upsell-buttons>
         </div>
       </section>
 
@@ -152,24 +164,26 @@ const Downsell = () => {
           Si sales ahora, esta página no volverá a aparecer. El precio regresa a $ 97.
         </p>
 
-        <a
-          href="https://go.centerpag.com/PPU38CQI44M?upsell=true"
-          className="block w-full gradient-gold text-primary-foreground font-black text-lg md:text-2xl px-8 py-6 rounded-2xl shadow-gold hover:scale-[1.02] transition-transform bounce-cta"
-        >
-          ¡SÍ! QUIERO EL PROTOCOLO POR SOLO $ 17
-        </a>
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (recusar mantém o destino atual: 72h-msg) */}
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#0f7865"
+            text-color="#ffffff"
+            upsell-accept-url="members_area"
+            offer-id="tcnzhgq"
+            app-base-url="https://app.cakto.com.br"
+            offer-type="upsell"
+            upsell-reject-url="https://72h-msg.vercel.app/"
+          >
+            Sí, quiero aprovechar la oferta
+          </cakto-upsell-accept>
+          <cakto-upsell-reject upsell-reject-url="https://72h-msg.vercel.app/">
+            No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
         <p className="text-muted-foreground text-sm mt-4">
           Compra 100% segura · Acceso inmediato · 30 días de garantía
         </p>
-
-        <div className="mt-10">
-          <Link
-            to="https://72h-msg.vercel.app/"
-            className="text-muted-foreground text-sm underline hover:text-gold transition-colors"
-          >
-            No, prefiero rechazar esta oferta única para siempre
-          </Link>
-        </div>
 
         <p className="text-muted-foreground text-xs mt-12">
           © Protocolo de Mensajes Inteligentes · Todos los derechos reservados
