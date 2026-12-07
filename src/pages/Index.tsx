@@ -243,6 +243,14 @@ const Index = () => {
               No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
             </cakto-upsell-reject>
           </cakto-upsell-buttons>
+          <div className="mt-4">
+            <a
+              href="/downsell"
+              className="text-muted-foreground text-sm underline hover:text-warning transition-colors"
+            >
+              No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+            </a>
+          </div>
         </div>
       </section>
       {/* SECCIÓN 7 — BONOS */}
@@ -393,6 +401,14 @@ const Index = () => {
         <p className="text-muted-foreground text-sm mt-4">
           Compra 100% segura · Acceso inmediato · 30 días de garantía
         </p>
+        <div className="mt-6">
+          <a
+            href="/downsell"
+            className="text-muted-foreground text-sm underline hover:text-warning transition-colors"
+          >
+            No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+          </a>
+        </div>
         <p className="text-muted-foreground text-xs mt-12">
           © Protocolo de Mensajes Inteligentes · Todos los derechos reservados
         </p>
