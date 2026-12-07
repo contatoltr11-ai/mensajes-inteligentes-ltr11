@@ -58,6 +58,17 @@ const Index = () => {
     document.head.appendChild(klarityScript);
   }, []);
 
+  // Carrega o script da Cakto (define os elementos <cakto-upsell-*>) uma única vez
+  useEffect(() => {
+    const src =
+      "https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js";
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = src;
+    document.head.appendChild(script);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground pb-28">
       <ExitIntentPopupMain />
@@ -214,22 +225,24 @@ const Index = () => {
         <p className="text-center text-foreground mt-4 text-lg">
           Tú eliges: ¿Invertir <span className="text-gold font-bold">$ 37 ahora</span> o <span className="text-warning font-bold">$ 97 después</span>?
         </p>
-        {/* ✅ BOTÃO DE COMPRA — SUBSTITUI O SNIPPET DA HOTMART */}
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO */}
         <div className="mt-8 flex flex-col items-center gap-6">
-          <a
-            href="https://go.centerpag.com/PPU38CQA482?upsell=true"
-            className="block w-full gradient-gold text-primary-foreground font-black text-lg md:text-2xl px-8 py-6 rounded-2xl shadow-gold hover:scale-[1.02] transition-transform bounce-cta text-center"
-          >
-            ¡SÍ! QUIERO EL PROTOCOLO POR SOLO $ 37
-          </a>
-          <div className="mt-4">
-            <a
-              href="/downsell"
-              className="text-muted-foreground text-sm underline hover:text-warning transition-colors"
+          <cakto-upsell-buttons>
+            <cakto-upsell-accept
+              bg-color="#0f7865"
+              text-color="#ffffff"
+              upsell-accept-url="members_area"
+              offer-id="tcnzhgq"
+              app-base-url="https://app.cakto.com.br"
+              offer-type="upsell"
+              upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell"
             >
+              Sí, quiero aprovechar la oferta
+            </cakto-upsell-accept>
+            <cakto-upsell-reject upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell">
               No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
-            </a>
-          </div>
+            </cakto-upsell-reject>
+          </cakto-upsell-buttons>
         </div>
       </section>
       {/* SECCIÓN 7 — BONOS */}
@@ -360,31 +373,26 @@ const Index = () => {
       </section>
       {/* SECCIÓN 12 — CTA FINAL */}
       <section className="px-4 py-16 max-w-3xl mx-auto text-center">
-        <a
-          href="https://go.centerpag.com/PPU38CQA482?upsell=true"
-          className="block w-full gradient-gold text-primary-foreground font-black text-lg md:text-2xl px-8 py-6 rounded-2xl shadow-gold hover:scale-[1.02] transition-transform bounce-cta"
-        >
-          ¡SÍ! QUIERO EL PROTOCOLO POR SOLO $ 37
-        </a>
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO */}
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#0f7865"
+            text-color="#ffffff"
+            upsell-accept-url="members_area"
+            offer-id="tcnzhgq"
+            app-base-url="https://app.cakto.com.br"
+            offer-type="upsell"
+            upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell"
+          >
+            Sí, quiero aprovechar la oferta
+          </cakto-upsell-accept>
+          <cakto-upsell-reject upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell">
+            No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
         <p className="text-muted-foreground text-sm mt-4">
           Compra 100% segura · Acceso inmediato · 30 días de garantía
         </p>
-        <div className="mt-8">
-          <a
-            href="https://go.centerpag.com/PPU38CQA482?upsell=true"
-            className="text-gold border-2 border-gold rounded-xl px-8 py-3 font-semibold hover:bg-gold hover:text-primary-foreground transition-colors"
-          >
-            Sí, asegurar mi acceso ahora
-          </a>
-        </div>
-        <div className="mt-6">
-          <a
-            href="/downsell"
-            className="text-muted-foreground text-sm underline hover:text-warning transition-colors"
-          >
-            No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
-          </a>
-        </div>
         <p className="text-muted-foreground text-xs mt-12">
           © Protocolo de Mensajes Inteligentes · Todos los derechos reservados
         </p>
