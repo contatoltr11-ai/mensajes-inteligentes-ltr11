@@ -98,21 +98,21 @@ const Downsell = () => {
             <cakto-upsell-accept
               bg-color="#0f7865"
               text-color="#ffffff"
-              upsell-accept-url="members_area"
+              upsell-accept-url="https://ds-mensajes-mrd.vercel.app/acceso-completo"
               offer-id="ct7jstp"
               app-base-url="https://app.cakto.com.br"
               offer-type="downsell"
-              upsell-reject-url="https://reconquistapp-oi.vercel.app/"
+              upsell-reject-url="https://ds-mensajes-mrd.vercel.app/acceso"
             >
               Sí, quiero aprovechar la oferta
             </cakto-upsell-accept>
-            <cakto-upsell-reject upsell-reject-url="https://reconquistapp-oi.vercel.app/">
+            <cakto-upsell-reject upsell-reject-url="https://ds-mensajes-mrd.vercel.app/acceso">
               No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
             </cakto-upsell-reject>
           </cakto-upsell-buttons>
           <div className="mt-4">
             <a
-              href="https://reconquistapp-oi.vercel.app/"
+              href="https://ds-mensajes-mrd.vercel.app/acceso"
               className="text-muted-foreground text-sm underline hover:text-gold transition-colors"
             >
               No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
@@ -177,15 +177,15 @@ const Downsell = () => {
           <cakto-upsell-accept
             bg-color="#0f7865"
             text-color="#ffffff"
-            upsell-accept-url="members_area"
+            upsell-accept-url="https://ds-mensajes-mrd.vercel.app/acceso-completo"
             offer-id="ct7jstp"
             app-base-url="https://app.cakto.com.br"
             offer-type="downsell"
-            upsell-reject-url="https://reconquistapp-oi.vercel.app/"
+            upsell-reject-url="https://ds-mensajes-mrd.vercel.app/acceso"
           >
             Sí, quiero aprovechar la oferta
           </cakto-upsell-accept>
-          <cakto-upsell-reject upsell-reject-url="https://reconquistapp-oi.vercel.app/">
+          <cakto-upsell-reject upsell-reject-url="https://ds-mensajes-mrd.vercel.app/acceso">
             No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
           </cakto-upsell-reject>
         </cakto-upsell-buttons>
@@ -194,7 +194,7 @@ const Downsell = () => {
         </p>
         <div className="mt-6">
           <a
-            href="https://reconquistapp-oi.vercel.app/"
+            href="https://ds-mensajes-mrd.vercel.app/acceso"
             className="text-muted-foreground text-sm underline hover:text-gold transition-colors"
           >
             No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
