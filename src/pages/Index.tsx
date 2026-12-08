@@ -231,7 +231,7 @@ const Index = () => {
             <cakto-upsell-accept
               bg-color="#0f7865"
               text-color="#ffffff"
-              upsell-accept-url="members_area"
+              upsell-accept-url="https://ds-mensajes-mrd.vercel.app/acceso-completo"
               offer-id="tcnzhgq"
               app-base-url="https://app.cakto.com.br"
               offer-type="upsell"
@@ -386,7 +386,7 @@ const Index = () => {
           <cakto-upsell-accept
             bg-color="#0f7865"
             text-color="#ffffff"
-            upsell-accept-url="members_area"
+            upsell-accept-url="https://ds-mensajes-mrd.vercel.app/acceso-completo"
             offer-id="tcnzhgq"
             app-base-url="https://app.cakto.com.br"
             offer-type="upsell"
