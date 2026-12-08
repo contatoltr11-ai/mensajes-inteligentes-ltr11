@@ -56,7 +56,7 @@ export const ExitIntentPopupMain = () => {
   };
 
   const handleReject = () => {
-    window.location.href = "https://reconquistapp-oi.vercel.app/";
+    window.location.href = "https://ds-mensajes-mrd.vercel.app/acceso";
   };
 
   if (!open) return null;
