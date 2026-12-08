@@ -92,21 +92,21 @@ const Downsell = () => {
           <span className="text-gold font-bold">+1.500 hombres</span> a reconquistar a su ex.
         </p>
 
-        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (recusar vai para o aplicativo (produto principal)) */}
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (oferta $17, recusar vai para a área de membros) */}
         <div className="mt-8 flex flex-col items-center gap-6">
           <cakto-upsell-buttons>
             <cakto-upsell-accept
               bg-color="#0f7865"
               text-color="#ffffff"
               upsell-accept-url="members_area"
-              offer-id="tcnzhgq"
+              offer-id="ct7jstp"
               app-base-url="https://app.cakto.com.br"
-              offer-type="upsell"
-              upsell-reject-url="https://reconquistapp-oi.vercel.app/"
+              offer-type="downsell"
+              upsell-reject-url="members_area"
             >
               Sí, quiero aprovechar la oferta
             </cakto-upsell-accept>
-            <cakto-upsell-reject upsell-reject-url="https://reconquistapp-oi.vercel.app/">
+            <cakto-upsell-reject upsell-reject-url="members_area">
               No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
             </cakto-upsell-reject>
           </cakto-upsell-buttons>
@@ -172,20 +172,20 @@ const Downsell = () => {
           Si sales ahora, esta página no volverá a aparecer. El precio regresa a $ 97.
         </p>
 
-        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (recusar vai para o aplicativo (produto principal)) */}
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (oferta $17, recusar vai para a área de membros) */}
         <cakto-upsell-buttons>
           <cakto-upsell-accept
             bg-color="#0f7865"
             text-color="#ffffff"
             upsell-accept-url="members_area"
-            offer-id="tcnzhgq"
+            offer-id="ct7jstp"
             app-base-url="https://app.cakto.com.br"
-            offer-type="upsell"
-            upsell-reject-url="https://reconquistapp-oi.vercel.app/"
+            offer-type="downsell"
+            upsell-reject-url="members_area"
           >
             Sí, quiero aprovechar la oferta
           </cakto-upsell-accept>
-          <cakto-upsell-reject upsell-reject-url="https://reconquistapp-oi.vercel.app/">
+          <cakto-upsell-reject upsell-reject-url="members_area">
             No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
           </cakto-upsell-reject>
         </cakto-upsell-buttons>
