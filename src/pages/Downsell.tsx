@@ -136,7 +136,7 @@ const Downsell = () => {
               "Paquete 4: Resolución de Conflictos",
               'Bono: Guía "Qué NUNCA Decir"',
               "Bono: Análisis de Perfil de Mensajes",
-              "Bono: Sophia revisa tu respuesta cuando ella te conteste",
+              "Bono: una revisión de Sophia por WhatsApp",
               "90 días de garantía total",
             ].map((item) => (
               <li key={item} className="flex items-start gap-3">

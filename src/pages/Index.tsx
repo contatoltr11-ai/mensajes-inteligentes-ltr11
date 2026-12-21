@@ -211,19 +211,19 @@ const Index = () => {
         <SectionTitle className="text-center mb-12">
           Hombres Como Tú Ya Lograron Resultados
         </SectionTitle>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        {/* Prints de WhatsApp (21/12) — fonte: expert-lucas/work/prints-wpp/upsell + output/previas/upsell-prints */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 items-start">
           {[
-            { name: "GUSTAVO", time: "3 semanas", quote: "Revirtió de 'amigo' a 'cita programada'" },
-            { name: "MIGUEL", time: "20 días", quote: "Recuperó respeto y admiración de su ex" },
-          ].map((t) => (
-            <div key={t.name} className="bg-card border-2 border-success/40 rounded-2xl p-6">
-              <div className="flex items-center gap-2 mb-3">
-                <CheckCircle2 className="w-6 h-6 text-success" />
-                <span className="font-bold text-foreground">{t.name}</span>
-                <span className="text-sm text-muted-foreground">· {t.time}</span>
-              </div>
-              <p className="text-lg text-muted-foreground italic">"{t.quote}"</p>
-            </div>
+            { src: "/img/print1-martin.webp", alt: "Ella le escribió primero", caption: "Martín usó el mensaje del Paquete 4 cuando ella le respondió seco. 9 días después, ella le escribió primero." },
+            { src: "/img/print2-daniela.webp", alt: "Ella aceptó salir el sábado", caption: "Andrés usó la invitación del Paquete 3. Llevaban 2 meses sin verse." },
+          ].map((p) => (
+            <figure key={p.src} className="max-w-sm mx-auto w-full">
+              <img src={p.src} alt={p.alt} loading="lazy" className="w-full rounded-2xl border-2 border-success/40 shadow-lg" />
+              <figcaption className="flex items-start gap-2 mt-3 text-muted-foreground text-base">
+                <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
+                <span>{p.caption}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
         <div className="text-center bg-card border border-gold/30 rounded-2xl p-8">
@@ -300,7 +300,7 @@ const Index = () => {
           {[
             { icon: FileText, title: 'Guía "Qué NUNCA Decir"', desc: "Frases y actitudes que destruyen la reconquista" },
             { icon: Search, title: "Análisis de Perfil de Mensajes", desc: "Identifica su estilo de comunicación y adapta tus scripts" },
-            { icon: MessageSquare, title: "Sophia Revisa Tu Respuesta Cuando Ella Te Conteste", desc: "Cuando ella te responda, antes de contestarle, Sophia revisa tu respuesta contigo por WhatsApp." },
+            { icon: MessageSquare, title: "Una Revisión de Sophia por WhatsApp", desc: "Cuando ella te conteste por primera vez, Sophia revisa tu respuesta antes de que la envíes." },
           ].map((b, i) => (
             <div key={b.title} className="bg-card border-2 border-success/40 rounded-2xl p-6 hover:border-success transition-colors">
               <div className="flex items-center gap-2 mb-3">
