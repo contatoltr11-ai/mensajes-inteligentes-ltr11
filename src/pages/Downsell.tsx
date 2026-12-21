@@ -136,8 +136,8 @@ const Downsell = () => {
               "Paquete 4: Resolución de Conflictos",
               'Bono: Guía "Qué NUNCA Decir"',
               "Bono: Análisis de Perfil de Mensajes",
-              "Acceso al Grupo VIP de Soporte",
-              "30 días de garantía total",
+              "Bono: Sophia revisa tu respuesta cuando ella te conteste",
+              "90 días de garantía total",
             ].map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-1" />
@@ -153,7 +153,7 @@ const Downsell = () => {
         <div className="bg-card border-2 border-success/50 rounded-2xl p-8 text-center">
           <ShieldCheck className="w-14 h-14 text-success mx-auto mb-4" />
           <h3 className="font-display text-2xl md:text-3xl font-bold text-gold mb-3">
-            Garantía de 30 Días
+            Garantía de 90 Días
           </h3>
           <p className="text-foreground leading-relaxed">
             Si no obtienes claridad ni resultados, te devolvemos cada centavo.{" "}
@@ -190,7 +190,7 @@ const Downsell = () => {
           </cakto-upsell-reject>
         </cakto-upsell-buttons>
         <p className="text-muted-foreground text-sm mt-4">
-          Compra 100% segura · Acceso inmediato · 30 días de garantía
+          Compra 100% segura · Acceso inmediato · 90 días de garantía
         </p>
         <div className="mt-6">
           <a

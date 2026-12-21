@@ -94,6 +94,9 @@ const Index = () => {
         <p className="text-xl md:text-3xl text-foreground font-semibold mb-5 fade-in-up">
           Ahora, 10 Minutos para Tener las <span className="text-gold">Palabras Exactas</span> y Recuperarla
         </p>
+        <p className="text-lg md:text-2xl text-foreground max-w-2xl mx-auto mb-5 leading-snug fade-in-up">
+          Tu plan te dice <span className="text-gold font-bold">qué</span> hacer. Esto te da las <span className="text-gold font-bold">palabras exactas</span> para cada paso.
+        </p>
         <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed fade-in-up">
           El próximo mensaje puede cambiarlo todo, para bien o para mal. No dejes que la confusión te paralice. Tienes solo
           <span className="text-warning font-bold"> 10 minutos </span> para asegurar tu acceso.
@@ -111,6 +114,26 @@ const Index = () => {
           <Users className="inline w-5 h-5 text-success mr-2 -mt-1" />
           + 1.500 hombres ya usan nuestros scripts
         </p>
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (logo abaixo do vídeo, 21/12) */}
+        <div className="mt-8 flex flex-col items-center">
+          <cakto-upsell-buttons>
+            <cakto-upsell-accept
+              bg-color="#0f7865"
+              text-color="#ffffff"
+              upsell-accept-url="https://ds-mensajes-mrd.vercel.app/acceso-completo"
+              offer-id="tcnzhgq"
+              app-base-url="https://app.cakto.com.br"
+              offer-type="upsell"
+              upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell"
+            >
+              Sí, quiero aprovechar la oferta
+            </cakto-upsell-accept>
+            <cakto-upsell-reject upsell-reject-url="https://mensajes-inteligentes-one.vercel.app/downsell">
+              No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
+            </cakto-upsell-reject>
+          </cakto-upsell-buttons>
+          <p className="text-muted-foreground text-sm mt-4">🛡️ Garantía de 90 días</p>
+        </div>
       </section>
       {/* SECCIÓN 3 — PROBLEMA */}
       <section className="px-4 py-16 max-w-4xl mx-auto">
@@ -170,6 +193,17 @@ const Index = () => {
         </div>
         <p className="text-center text-lg md:text-xl text-foreground font-semibold mt-10">
           Cada paquete contiene scripts <span className="text-gold">LISTOS PARA COPIAR Y USAR</span>
+        </p>
+        {/* Exemplo real do app (ds-mensajes-mrd, respuestas "seco") — 21/12 */}
+        <div className="mt-10 max-w-2xl mx-auto bg-card border-2 border-gold/50 rounded-2xl p-6 md:p-8 text-left">
+          <p className="text-xs uppercase tracking-wider text-gold font-bold mb-3">Ejemplo real del Protocolo:</p>
+          <h3 className="font-bold text-foreground text-lg md:text-xl mb-4">🧊 Ella responde seco: "ok", "jaja", "bien"</h3>
+          <p className="text-muted-foreground mb-3"><span className="text-foreground font-semibold">Qué significa:</span> está midiendo. No quiere darte esperanzas, pero tampoco te cerró la puerta.</p>
+          <p className="text-muted-foreground mb-3"><span className="text-foreground font-semibold">Qué responder:</span> <span className="text-gold font-semibold">"Qué bueno. Que tengas un lindo día."</span></p>
+          <p className="text-muted-foreground"><span className="text-foreground font-semibold">Qué NO hacer:</span> reclamarle que está fría o estirar la charla con muchas preguntas.</p>
+        </div>
+        <p className="text-center text-muted-foreground italic mt-4">
+          Así son los más de 45 mensajes y respuestas del Protocolo: qué enviar, qué significa y qué evitar.
         </p>
       </section>
       {/* SECCIÓN 5 — PRUEBA SOCIAL */}
@@ -243,6 +277,7 @@ const Index = () => {
               No, gracias. Prefiero seguir intentándolo solo y perder esta oportunidad.
             </cakto-upsell-reject>
           </cakto-upsell-buttons>
+          <p className="text-muted-foreground text-sm">🛡️ Garantía de 90 días</p>
           <div className="mt-4">
             <a
               href="/downsell"
@@ -265,7 +300,7 @@ const Index = () => {
           {[
             { icon: FileText, title: 'Guía "Qué NUNCA Decir"', desc: "Frases y actitudes que destruyen la reconquista" },
             { icon: Search, title: "Análisis de Perfil de Mensajes", desc: "Identifica su estilo de comunicación y adapta tus scripts" },
-            { icon: Users, title: "Acceso Grupo VIP de Soporte", desc: "Intercambia experiencias con +1.500 hombres" },
+            { icon: MessageSquare, title: "Sophia Revisa Tu Respuesta Cuando Ella Te Conteste", desc: "Cuando ella te responda, antes de contestarle, Sophia revisa tu respuesta contigo por WhatsApp." },
           ].map((b, i) => (
             <div key={b.title} className="bg-card border-2 border-success/40 rounded-2xl p-6 hover:border-success transition-colors">
               <div className="flex items-center gap-2 mb-3">
@@ -334,26 +369,7 @@ const Index = () => {
           ))}
         </Accordion>
       </section>
-      {/* SECCIÓN 10 — GARANTÍA */}
-      <section className="px-4 py-16 max-w-3xl mx-auto">
-        <SectionTitle className="text-center mb-10">
-          30 Días de Garantía 100% Libre de Riesgos
-        </SectionTitle>
-        <div className="bg-card border-2 border-success/50 rounded-2xl p-8 md:p-10 text-center">
-          <div className="text-6xl mb-4">🛡️</div>
-          <p className="text-foreground text-lg leading-relaxed mb-5">
-            Prueba el Protocolo de Mensajes Inteligentes por <span className="text-success font-bold">30 días completos</span>.
-            <br />Usa los scripts, aplica las estrategias.
-          </p>
-          <p className="text-muted-foreground mb-2">Si no sientes que te dio claridad para reconquistarla:</p>
-          <ul className="text-foreground space-y-2 mb-6 inline-block text-left">
-            <li>📧 Solo envía un email</li>
-            <li>💰 Tu reembolso se procesa en 48 horas</li>
-            <li>🎁 Los bonos son tuyos para siempre</li>
-          </ul>
-          <p className="text-gold text-xl font-bold">Sin preguntas, sin burocracia</p>
-        </div>
-      </section>
+      {/* SECCIÓN 10 — GARANTÍA: removida 21/12 (fica só a linha "Garantía de 90 días" junto dos botões) */}
       {/* SECCIÓN 11 — URGENCIA FINAL */}
       <section className="px-4 py-16 max-w-3xl mx-auto text-center">
         <Clock className="w-12 h-12 text-warning mx-auto mb-4 animate-pulse" />
@@ -399,7 +415,7 @@ const Index = () => {
           </cakto-upsell-reject>
         </cakto-upsell-buttons>
         <p className="text-muted-foreground text-sm mt-4">
-          Compra 100% segura · Acceso inmediato · 30 días de garantía
+          Compra 100% segura · Acceso inmediato · 🛡️ Garantía de 90 días
         </p>
         <div className="mt-6">
           <a
