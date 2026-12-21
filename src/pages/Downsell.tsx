@@ -43,7 +43,7 @@ const Downsell = () => {
         </div>
 
         <h1 className="font-display text-4xl md:text-6xl font-black text-gold leading-[1.05] mb-6 fade-in-up">
-          Entiendo... $ 17 No Era el Momento
+          Entiendo... $ 37 No Era el Momento
         </h1>
 
         <p className="text-xl md:text-2xl text-foreground font-semibold mb-5">
@@ -63,7 +63,7 @@ const Downsell = () => {
       {/* OFERTA DOWNSELL - SUBSTITUIÇÃO AQUI */}
       <section id="oferta-downsell" className="px-4 py-12 max-w-4xl mx-auto">
         <SectionTitle className="text-center mb-10">
-          Última Oferta: Solo $ 9
+          Última Oferta: Solo $ 17
         </SectionTitle>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
@@ -74,7 +74,7 @@ const Downsell = () => {
 
           <div className="bg-secondary/50 border border-muted rounded-2xl p-6 text-center opacity-60">
             <p className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Oferta inicial</p>
-            <p className="text-3xl font-bold text-muted-foreground line-through">$ 17</p>
+            <p className="text-3xl font-bold text-muted-foreground line-through">$ 37</p>
           </div>
 
           <div className="relative gradient-gold rounded-2xl p-8 text-center shadow-glow scale-105">
@@ -82,7 +82,7 @@ const Downsell = () => {
               Última chance
             </span>
             <p className="text-sm uppercase tracking-wider text-primary-foreground/80 mb-2">Hoy pagas solo</p>
-            <p className="text-6xl font-black text-primary-foreground">$ 9</p>
+            <p className="text-6xl font-black text-primary-foreground">$ 17</p>
             <p className="text-xs text-primary-foreground/80 mt-2">Oferta exclusiva e irrepetible</p>
           </div>
         </div>
@@ -92,7 +92,7 @@ const Downsell = () => {
           <span className="text-gold font-bold">+1.500 hombres</span> a reconquistar a su ex.
         </p>
 
-        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (oferta $9, recusar vai para o aplicativo) */}
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (oferta $17, recusar vai para o aplicativo) */}
         <div className="mt-8 flex flex-col items-center gap-6">
           <cakto-upsell-buttons>
             <cakto-upsell-accept
@@ -124,7 +124,7 @@ const Downsell = () => {
       {/* QUE INCLUYE - MANTER IDÊNTICO */}
       <section className="px-4 py-12 max-w-4xl mx-auto">
         <SectionTitle className="text-center mb-10">
-          Todo Esto Por $ 9
+          Todo Esto Por $ 17
         </SectionTitle>
 
         <div className="bg-card border-2 border-gold/40 rounded-2xl p-6 md:p-10 shadow-gold">
@@ -172,7 +172,7 @@ const Downsell = () => {
           Si sales ahora, esta página no volverá a aparecer. El precio regresa a $ 97.
         </p>
 
-        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (oferta $9, recusar vai para o aplicativo) */}
+        {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (oferta $17, recusar vai para o aplicativo) */}
         <cakto-upsell-buttons>
           <cakto-upsell-accept
             bg-color="#0f7865"
