@@ -116,6 +116,12 @@ const Index = () => {
         </p>
         {/* ✅ BOTÃO DE COMPRA — UPSELL CAKTO (logo abaixo do vídeo, 21/12) */}
         <div className="mt-8 flex flex-col items-center">
+          {/* Âncora de preço acima do 1º botão (23/12) */}
+          <p className="text-center text-lg md:text-xl mb-4">
+            <span className="line-through text-muted-foreground mr-2">$ 97</span>
+            <span className="text-gold font-bold">$ 37 hoy</span>
+            <span className="text-muted-foreground"> · pago único</span>
+          </p>
           <cakto-upsell-buttons>
             <cakto-upsell-accept
               bg-color="#0f7865"
